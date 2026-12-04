@@ -7,8 +7,8 @@ source: Rmd
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Describe the purpose and use of each pane in RStudio 
-- Locate buttons and options in RStudio 
+- Describe the purpose and use of each pane in RStudio
+- Locate buttons and options in RStudio
 - Define a variable
 - Assign data to a variable
 - Manage a workspace in an interactive R session
@@ -36,7 +36,6 @@ Please ensure you have the latest version of R and RStudio installed on your mac
 - [Download and install the latest version of R here](https://www.r-project.org/)
 - [Download and install RStudio here](https://www.rstudio.com/products/rstudio/download/#download)
 
-
 ## Why use R and R studio?
 
 Welcome to the R portion of the Software Carpentry workshop!
@@ -44,23 +43,22 @@ Welcome to the R portion of the Software Carpentry workshop!
 Science is a multi-step process: once you've designed an experiment and collected
 data, the real fun begins with analysis! Throughout this lesson, we're going to teach you some of the fundamentals of the R language as well as some best practices for organizing code for scientific projects that will make your life easier.
 
-Although we could use a spreadsheet in Microsoft Excel or Google sheets to analyze our data, these tools are limited in their flexibility and accessibility. Critically, they also are difficult to share steps which explore and change the raw data, which is key to ["reproducible" research](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285). 
+Although we could use a spreadsheet in Microsoft Excel or Google sheets to analyze our data, these tools are limited in their flexibility and accessibility. Critically, they also are difficult to share steps which explore and change the raw data, which is key to ["reproducible" research](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285).
 
-Therefore, this lesson will teach you how to begin exploring your data using R and RStudio. The R program is available for Windows, Mac, and Linux operating systems, and is a freely-available where you downloaded it above. To run R, all you need is the R program. 
+Therefore, this lesson will teach you how to begin exploring your data using R and RStudio. The R program is available for Windows, Mac, and Linux operating systems, and is a freely-available where you downloaded it above. To run R, all you need is the R program.
 
 However, to make using R easier, we will use the program RStudio, which we also downloaded above. RStudio is a free, open-source, Integrated Development
 Environment (IDE). It provides a built-in editor, works on all platforms (including
 on servers) and provides many advantages such as integration with version
 control and project management.
 
-## Overview  
+## Overview
 
 We will begin with raw data, perform exploratory analyses, and learn how to plot results graphically. This example starts with a dataset from [gapminder.org](https://www.gapminder.org) containing population information for many
 countries through time. Can you read the data into R? Can you plot the population for
 Senegal? Can you calculate the average income for countries on the continent of Asia?
 By the end of these lessons you will be able to do things like plot the populations
 for all of these countries in under a minute!
-
 
 **Basic layout**
 
@@ -86,7 +84,6 @@ to be re-run again.  Files containing R code to be ran in this way are
 called R scripts.  R scripts have `.R` at the end of their names to
 let you know what they are.
 
-
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 ## Workflow within RStudio
@@ -95,14 +92,17 @@ There are two main ways one can work within RStudio:
 
 1. Test and play within the interactive R console then copy code into
   a .R file to run later.
-  - This works well when doing small tests and initially starting off.
-  - It quickly becomes laborious
+
+- This works well when doing small tests and initially starting off.
+- It quickly becomes laborious
+
 2. Start writing in a .R file and use RStudio's short cut keys for the Run command
   to push the current line, selected lines or modified lines to the
   interactive R console.
-  - This is a great way to start; all your code is saved for later
-  - You will be able to run the file you create from within RStudio
-    or using R's `source()`  function.
+
+- This is a great way to start; all your code is saved for later
+- You will be able to run the file you create from within RStudio
+  or using R's `source()`  function.
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
@@ -122,7 +122,6 @@ current line, you can
   there is no need to reselect the section and `Run`, you can use the next button
   along, `Re-run the previous region`. This will run the previous code block
   including the modifications you have made.
-  
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -428,7 +427,7 @@ x
 [1] 0.025
 ```
 
-More precisely, the stored value is a *decimal approximation* of
+More precisely, the stored value is a _decimal approximation_ of
 this fraction called a [floating point number](https://en.wikipedia.org/wiki/Floating_point).
 
 Look for the `Environment` tab in the top right panel of RStudio, and you will see that `x` and its value
@@ -461,7 +460,7 @@ y <- x * 2
 ```
 
 The right hand side of the assignment can be any valid R expression.
-The right hand side is *fully evaluated* before the assignment occurs.
+The right hand side is _fully evaluated_ before the assignment occurs.
 
 Variable names can contain letters, numbers, underscores and periods but no spaces. They
 must start with a letter or a period followed by a letter (they cannot start with a number nor an underscore).
@@ -540,7 +539,7 @@ min-length
 
 ## Vectorization
 
-One final thing to be aware of is that R is *vectorized*, meaning that
+One final thing to be aware of is that R is _vectorized_, meaning that
 variables and functions can have vectors as values. In contrast to physics and
 mathematics, a vector in R describes a set of values in a certain order of the
 same data type. For example:
@@ -643,7 +642,7 @@ function (name, pos = -1L, envir = as.environment(pos), all.names = FALSE,
     }
     else all.names
 }
-<bytecode: 0x5c9175b21b90>
+<bytecode: 0x5ea7981d6240>
 <environment: namespace:base>
 ```
 
@@ -684,7 +683,7 @@ In this case we've combined the two. Like the order of operations, anything
 inside the innermost parentheses is evaluated first, and so on.
 
 In this case we've specified that the results of `ls` should be used for the
-`list` argument in `rm`. When assigning values to arguments by name, you *must*
+`list` argument in `rm`. When assigning values to arguments by name, you _must_
 use the `=` operator!!
 
 If instead we use `<-`, there will be unintended side effects, or you may get an error message:
@@ -781,8 +780,6 @@ age <- age - 20
 This will subtract 20 from the existing value of 122 to give a new value
 of 102 to the variable age.
 
-
-
 :::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -810,8 +807,6 @@ mass > age
 ```
 
 This should yield a boolean value of TRUE since 109.25 is greater than 102.
-
-
 
 :::::::::::::::::::::::::
 

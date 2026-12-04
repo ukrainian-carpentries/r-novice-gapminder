@@ -121,7 +121,7 @@ newRow <- list("tortoiseshell", 3.3, TRUE, 9)
 cats <- rbind(cats, newRow)
 ```
 
-Let's confirm that our new row was added correctly. 
+Let's confirm that our new row was added correctly.
 
 
 ``` r
@@ -136,10 +136,9 @@ cats
 4 tortoiseshell    3.3            1   9
 ```
 
-
 ## Removing rows
 
-We now know how to add rows and columns to our data frame in R. Now let's learn to remove rows. 
+We now know how to add rows and columns to our data frame in R. Now let's learn to remove rows.
 
 
 ``` r
@@ -172,7 +171,6 @@ Notice the comma with nothing after it to indicate that we want to drop the enti
 
 Note: we could also remove several rows at once by putting the row numbers
 inside of a vector, for example: `cats[c(-3,-4), ]`
-
 
 ## Removing columns
 
@@ -213,8 +211,8 @@ We will cover subsetting with logical operators like `%in%` in more detail in th
 
 ## Appending to a data frame
 
-The key to remember when adding data to a data frame is that *columns are
-vectors and rows are lists.* We can also glue two data frames
+The key to remember when adding data to a data frame is that _columns are
+vectors and rows are lists._ We can also glue two data frames
 together with `rbind`:
 
 
@@ -310,9 +308,9 @@ gapminder <- read.csv("https://raw.githubusercontent.com/swcarpentry/r-novice-ga
 
 - You can read directly from excel spreadsheets without
   converting them to plain text first by using the [readxl](https://cran.r-project.org/package=readxl) package.
-  
-- The argument "stringsAsFactors" can be useful to tell R how to read strings either as factors or as character strings. In R versions after 4.0, all strings are read-in as characters by default, but in earlier versions of R, strings are read-in as factors by default. For more information, see the call-out in [the previous episode](https://swcarpentry.github.io/r-novice-gapminder/04-data-structures-part1.html#check-your-data-for-factors). 
-  
+
+- The argument "stringsAsFactors" can be useful to tell R how to read strings either as factors or as character strings. In R versions after 4.0, all strings are read-in as characters by default, but in earlier versions of R, strings are read-in as factors by default. For more information, see the call-out in [the previous episode](https://swcarpentry.github.io/r-novice-gapminder/04-data-structures-part1.html#check-your-data-for-factors).
+
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Let's investigate gapminder a bit; the first thing we should always do is check
@@ -399,7 +397,7 @@ length(gapminder)
 
 A fair guess would have been to say that the length of a data frame would be the
 number of rows it has (1704), but this is not the case; remember, a data frame
-is a *list of vectors and factors*:
+is a _list of vectors and factors_:
 
 
 ``` r
@@ -457,7 +455,7 @@ At this stage, it's important to ask ourselves if the structure R is reporting
 matches our intuition or expectations; do the basic data types reported for each
 column make sense? If not, we need to sort any problems out now before they turn
 into bad surprises down the road, using what we've learned about how R
-interprets data, and the importance of *strict consistency* in how we record our
+interprets data, and the importance of _strict consistency_ in how we record our
 data.
 
 Once we're happy that the data types and structures seem reasonable, it's time

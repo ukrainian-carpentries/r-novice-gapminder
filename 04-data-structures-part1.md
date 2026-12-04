@@ -62,7 +62,6 @@ tabby,3.2,1
 Alternatively, you can create `data/feline-data.csv` using a text editor (Nano),
 or within RStudio with the **File -> New File -> Text File** menu item.
 
-
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 We can load this into R via the following:
@@ -116,7 +115,6 @@ automatically created factors and convert them to "character" format:
   factors anymore. So you can install this or a newer version to avoid this
   problem. If you are working on an institute or company computer, ask your
   administrator to do it.
-  
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -178,7 +176,7 @@ Understanding what happened here is key to successfully analyzing data in R.
 
 If you guessed that the last command will return an error because `2.1` plus
 `"black"` is nonsense, you're right - and you already have some intuition for an
-important concept in programming called *data types*. We can ask what type of
+important concept in programming called _data types_. We can ask what type of
 data something is:
 
 
@@ -290,13 +288,13 @@ Error in `cats2$weight + 2`:
 ```
 
 What happened?
-The `cats` (and `cats2`) data we are working with is something called a *data frame*. Data frames
-are one of the most common and versatile types of *data structures* we will work with in R.
+The `cats` (and `cats2`) data we are working with is something called a _data frame_. Data frames
+are one of the most common and versatile types of _data structures_ we will work with in R.
 A given column in a data frame cannot be composed of different data types.
-In this case, R cannot store everything in the data frame column `weight` as a *double* anymore once we add the row for the additional cat (because its weight is `2.3 or 2.4`), therefore the entire
+In this case, R cannot store everything in the data frame column `weight` as a _double_ anymore once we add the row for the additional cat (because its weight is `2.3 or 2.4`), therefore the entire
 column data type changes to something that is suitable for everything in the column.
 
-When R reads a csv file, it reads it in as a *data frame*. Thus, when we loaded the `cats`
+When R reads a csv file, it reads it in as a _data frame_. Thus, when we loaded the `cats`
 csv file, it is stored as a data frame. We can recognize data frames by the first row that
 is written by the `str()` function:
 
@@ -312,7 +310,7 @@ str(cats2)
  $ likes_catnip: num  1 0 1 1
 ```
 
-*Data frames* are composed of rows and columns, where each column has the
+_Data frames_ are composed of rows and columns, where each column has the
 same number of rows. Different columns in a data frame can be made up of different
 data types (this is what makes them so versatile), but everything in a given
 column needs to be the same type (e.g., vector, factor, or list).
@@ -322,7 +320,7 @@ Let's explore more about different data structures and how they behave. For now,
 ### Vectors and Type Coercion
 
 To better understand this behavior, let's meet another of the data structures:
-the *vector*.
+the _vector_.
 
 
 ``` r
@@ -335,7 +333,7 @@ my_vector
 ```
 
 A vector in R is essentially an ordered list of things, with the special
-condition that *everything in the vector must be the same basic data type*. If
+condition that _everything in the vector must be the same basic data type_. If
 you don't choose the datatype, it'll default to `logical`; or, you can declare
 an empty vector of whatever type you like.
 
@@ -375,8 +373,8 @@ str(cats$weight)
  num [1:3] 2.1 5 3.2
 ```
 
-we see that `cats$weight` is a vector, too - *the columns of data we load into R
-data.frames are all vectors*, and that's the root of why R forces everything in
+we see that `cats$weight` is a vector, too - _the columns of data we load into R
+data.frames are all vectors_, and that's the root of why R forces everything in
 a column to be the same basic data type.
 
 ::::::::::::::::::::::::::::::::::::::  discussion
@@ -392,12 +390,10 @@ How does this help us?
 
 By keeping everything in a column the same, we allow ourselves to make simple
 assumptions about our data; if you can interpret one entry in the column as a
-number, then you can interpret *all* of them as numbers, so we don't have to
+number, then you can interpret _all_ of them as numbers, so we don't have to
 check every time. This consistency is what people mean when they talk about
-*clean data*; in the long run, strict consistency goes a long way to making
+_clean data_; in the long run, strict consistency goes a long way to making
 our lives easier in R.
-
-
 
 :::::::::::::::::::::::::
 
@@ -424,7 +420,7 @@ Given what we've learned so far, what do you think the following will produce?
 quiz_vector <- c(2,6,'3')
 ```
 
-This is something called *type coercion*, and it is the source of many surprises
+This is something called _type coercion_, and it is the source of many surprises
 and the reason why we need to be aware of the basic data types and how R will
 interpret them. When R encounters a mix of types (here double and character) to
 be combined into a single vector, it will force them all to be the same
@@ -452,7 +448,7 @@ another_coercion_vector
 #### The type hierarchy
 
 The coercion rules go: `logical` -> `integer` -> `double` ("`numeric`") ->
-`complex` -> `character`, where -> can be read as *are transformed into*. For
+`complex` -> `character`, where -> can be read as _are transformed into_. For
 example, combining `logical` and `character` transforms the result to
 `character`:
 
@@ -584,7 +580,6 @@ console
 
 Show the content of any variable by typing its name.
 
-
 ### Solution to Challenge 1.1
 
 Two correct solutions:
@@ -611,11 +606,10 @@ One printed just a single word, the data type name. The other printed
 a short form of the data type, and the first few values. We need the second
 here.
 
-
 :::::::::::::::::::::::::
 
 > ### Solution to Challenge 1.2
-> 
+>
 > ```
 > str(cats2)
 > ```
@@ -634,7 +628,6 @@ a cat). Which data type do we need?
 Scroll up to the section about the [type hierarchy](#the-type-hierarchy)
 to review the available data types
 
-
 :::::::::::::::::::::::::
 
 :::::::::::::::  solution
@@ -647,7 +640,6 @@ to review the available data types
   but two, and an english word. Therefore, the "character" data type
   is chosen. The whole column is now text, because all values in the same
   columns have to be the same data type.
-  
 
 :::::::::::::::::::::::::
 
@@ -665,19 +657,18 @@ You can check the data type after executing to see if you were right.
 Revisit the hierarchy of data types when two different data types are
 combined.
 
-
 :::::::::::::::::::::::::
 
 > ### Solution to challenge 1.4
-> 
+>
 > The data type of the column "weight" is "character". The assigned data
 > type is "double". Combining two data types yields the data type that is
 > higher in the following hierarchy:
-> 
+>
 > ```
 > logical < integer < double < complex < character
 > ```
-> 
+>
 > Therefore, the column is still of type character! We need to manually
 > convert it to "double".
 > {: .solution}
@@ -695,13 +686,12 @@ The functions to convert data types start with `as.`. You can look
 for the function further up in the manuscript or use the RStudio
 auto-complete function: Type "`as.`" and then press the TAB key.
 
-
 :::::::::::::::::::::::::
 
 > ### Solution to Challenge 1.5
-> 
+>
 > There are two functions that are synonymous for historic reasons:
-> 
+>
 > ```
 > cats2$weight <- as.double(cats2$weight)
 > cats2$weight <- as.numeric(cats2$weight)
@@ -851,7 +841,7 @@ x <- x * 2
 
 Another data structure you'll want in your bag of tricks is the `list`. A list
 is simpler in some ways than the other types, because you can put anything you
-want in it. Remember *everything in the vector must be of the same basic data type*,
+want in it. Remember _everything in the vector must be of the same basic data type_,
 but a list can have different data types:
 
 
@@ -942,7 +932,7 @@ another_list$title
 ## Names
 
 With names, we can give meaning to elements. It is the first time that we do not
-only have the **data**, but also explaining information. It is *metadata*
+only have the **data**, but also explaining information. It is _metadata_
 that can be stuck to the object like a label. In R, this is called an
 **attribute**. Some attributes enable us to do more with our
 object, for example, like here, accessing an element by a self-defined name.
@@ -1143,8 +1133,8 @@ us what this object means for humans.
 You might wonder: Why do we need another what-type-of-object-is-this-function?
 We already have `typeof()`? That function tells us how the object is
 **constructed in the computer**. The `class` is the **meaning of the object for
-humans**. Consequently, what `typeof()` returns is *fixed* in R (mainly the
-five data types), whereas the output of `class()` is *diverse* and *extendable*
+humans**. Consequently, what `typeof()` returns is _fixed_ in R (mainly the
+five data types), whereas the output of `class()` is _diverse_ and _extendable_
 by R packages.
 
 In our `cats` example, we have an integer, a double and a logical variable. As
@@ -1183,7 +1173,7 @@ str(cats[,1])
  chr [1:3] "calico" "black" "tabby"
 ```
 
-Each row is an *observation* of different variables, itself a data.frame, and
+Each row is an _observation_ of different variables, itself a data.frame, and
 thus can be composed of elements of different types.
 
 
@@ -1232,7 +1222,7 @@ elements from data.frames:
 
 Try out these examples and explain what is returned by each one.
 
-*Hint:* Use the function `typeof()` to examine what is returned in each case.
+_Hint:_ Use the function `typeof()` to examine what is returned in each case.
 
 :::::::::::::::  solution
 
@@ -1264,7 +1254,7 @@ cats[[1]]
 ```
 
 The double brace `[[1]]` returns the contents of the list item. In this case
-it is the contents of the first column, a *vector* of type *character*.
+it is the contents of the first column, a _vector_ of type _character_.
 
 
 ``` r
@@ -1275,8 +1265,8 @@ cats$coat
 [1] "calico" "black"  "tabby" 
 ```
 
-This example uses the `$` character to address items by name. *coat* is the
-first column of the data frame, again a *vector* of type *character*.
+This example uses the `$` character to address items by name. _coat_ is the
+first column of the data frame, again a _vector_ of type _character_.
 
 
 ``` r
@@ -1291,7 +1281,7 @@ cats["coat"]
 ```
 
 Here we are using a single brace `["coat"]` replacing the index number with
-the column name. Like example 1, the returned object is a *list*.
+the column name. Like example 1, the returned object is a _list_.
 
 
 ``` r
@@ -1304,7 +1294,7 @@ cats[1, 1]
 
 This example uses a single brace, but this time we provide row and column
 coordinates. The returned object is the value in row 1, column 1. The object
-is a *vector* of type *character*.
+is a _vector_ of type _character_.
 
 
 ``` r
@@ -1317,7 +1307,7 @@ cats[, 1]
 
 Like the previous example we use single braces and provide row and column
 coordinates. The row coordinate is not specified, R interprets this missing
-value as all the elements in this *column* and returns them as a *vector*.
+value as all the elements in this _column_ and returns them as a _vector_.
 
 
 ``` r
@@ -1330,10 +1320,8 @@ cats[1, ]
 ```
 
 Again we use the single brace with row and column coordinates. The column
-coordinate is not specified. The return value is a *list* containing all the
+coordinate is not specified. The return value is a _list_ containing all the
 values in the first row.
-
-
 
 :::::::::::::::::::::::::
 
@@ -1472,8 +1460,6 @@ length(matrix_example)
 
 Because a matrix is a vector with added dimension attributes, `length`
 gives you the total number of elements in the matrix.
-
-
 
 :::::::::::::::::::::::::
 

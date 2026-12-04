@@ -196,9 +196,8 @@ a
 
 ## Tip: some useful functions for logical vectors
 
-`any()` will return `TRUE` if *any* element of a vector is `TRUE`.  
-`all()` will return `TRUE` if *all* elements of a vector are `TRUE`.
-
+`any()` will return `TRUE` if _any_ element of a vector is `TRUE`.\
+`all()` will return `TRUE` if _all_ elements of a vector are `TRUE`.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -259,9 +258,8 @@ matrix(1:4, nrow=1) %*% matrix(1:4, ncol=1)
 [1,]   30
 ```
 
-For more on matrix algebra, see the [Quick-R reference
-guide](https://www.statmethods.net/advstats/matrix.html)
-
+For more on matrix algebra, see the Quick-R reference
+guide
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -447,7 +445,7 @@ inverse_sum_of_squares(n)
 ## Tip: Operations on vectors of unequal length
 
 Operations can also be performed on vectors of unequal length, through
-a process known as *recycling*. This process automatically repeats the smaller vector
+a process known as _recycling_. This process automatically repeats the smaller vector
 until it matches the length of the larger vector. R will provide a warning
 if the larger vector is not a multiple of the smaller vector.
 

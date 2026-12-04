@@ -45,7 +45,6 @@ create.project("../my_project_2", merge.strategy = "allow.non.conflict")
 For more information on ProjectTemplate and its functionality visit the
 home page [ProjectTemplate](https://projecttemplate.net/index.html)
 
-
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 ## Make code readable
@@ -61,8 +60,8 @@ When you first start out, your comments will often describe what a command does,
 since you're still learning yourself and it can help to clarify concepts and
 remind you later. However, these comments aren't particularly useful later on
 when you don't remember what problem your code is trying to solve. Try to also
-include comments that tell you *why* you're solving a problem, and *what* problem
-that is. The *how* can come after that: it's an implementation detail you ideally
+include comments that tell you _why_ you're solving a problem, and _what_ problem
+that is. The _how_ can come after that: it's an implementation detail you ideally
 shouldn't have to worry about.
 
 ## Keep your code modular

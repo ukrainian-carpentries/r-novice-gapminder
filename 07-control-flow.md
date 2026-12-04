@@ -239,7 +239,6 @@ This can be used in a similar way to the `%in%` operator.
 The function `all()`, as the name suggests, will only return `TRUE` if all values in
 the vector are `TRUE`.
 
-
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 ## Repeating operations
@@ -374,7 +373,6 @@ So if you know the end result will be stored in a matrix like above,
 create an empty matrix with 5 row and 5 columns, then at each iteration
 store the results in the appropriate location.
 
-
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 A better way is to define your (empty) output object before filling in the values.
@@ -431,7 +429,6 @@ while(z > 0.1){
 
 `while()` loops will not always be appropriate. You have to be particularly careful
 that you don't end up stuck in an infinite loop because your condition is always met and hence the while statement never terminates.
-
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -617,7 +614,7 @@ against time as a line graph if the mean life expectancy is under 50 years.
 
 ## Solution for Challenge 5
 
-We will use the `grep()` command that was introduced in the [Unix Shell lesson](https://swcarpentry.github.io/shell-novice/07-find.html) 
+We will use the `grep()` command that was introduced in the [Unix Shell lesson](https://swcarpentry.github.io/shell-novice/07-find.html)
 to find countries that start with "B."
 Lets understand how to do this first.
 Following from the Unix shell section we may be tempted to try the following

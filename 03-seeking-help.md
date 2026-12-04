@@ -73,7 +73,6 @@ Examples and hit <kbd>Ctrl</kbd>\+<kbd>Return</kbd> to run it in
 RStudio console. This gives you a quick way to get a feel for
 how a function works.
 
-
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::::  callout
@@ -84,7 +83,6 @@ One of the most daunting aspects of R is the large number of functions
 available. It would be prohibitive, if not impossible to remember the
 correct usage for every function you use. Luckily, using the help files
 means you don't have to remember that!
-
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -212,8 +210,6 @@ same type. In the first case, the elements are numeric, in the
 second, they are characters, and in the third they are also characters:
 the numeric values are "coerced" to be characters.
 
-
-
 :::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -242,7 +238,7 @@ tricky. The `paste` function accepts any number of arguments, each of which
 can be a vector of any length. The `sep` argument specifies the string
 used between concatenated terms — by default, a space. The result is a
 vector as long as the longest argument supplied to `paste`. In contrast,
-`collapse` specifies that after concatenation the elements are *collapsed*
+`collapse` specifies that after concatenation the elements are _collapsed_
 together using the given separator, the result being a single string.
 
 It is important to call the arguments explicitly by typing out the argument
@@ -295,8 +291,6 @@ paste(c("a","b"), "c", sep = ",", collapse = "|")
 scroll to the bottom of the `?paste` help page and look at the
 examples, or try `example('paste')`.)
 
-
-
 :::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -319,12 +313,10 @@ Hint: use `??"read table"` to look up functions related to reading in tabular da
 
 The standard R function for reading tab-delimited files with a period
 decimal separator is read.delim(). You can also do this with
-`read.table(file, sep="\t")` (the period is the *default* decimal
+`read.table(file, sep="\t")` (the period is the _default_ decimal
 separator for `read.table()`), although you may have to change
 the `comment.char` argument as well if your data file contains
 hash (#) characters.
-
-
 
 :::::::::::::::::::::::::
 

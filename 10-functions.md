@@ -49,7 +49,6 @@ As the basic building block of most programming languages, user-defined
 functions constitute "programming" as much as any single abstraction can. If
 you have written a function, you are a computer programmer.
 
-
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 ## Defining a function
@@ -89,8 +88,8 @@ It is useful to think of creating functions like writing a cookbook. First you d
 
 When we call the function, the values we pass to it as arguments are assigned to
 those variables so that we can use them inside the function. Inside the
-function, we use a [return
-statement](../learners/reference.md#return-statement) to send a result back to
+function, we use a return
+statement to send a result back to
 whoever asked for it.
 
 :::::::::::::::::::::::::::::::::::::::::  callout
@@ -101,7 +100,6 @@ One feature unique to R is that the return statement is not required.
 R automatically returns whichever variable is on the last line of the body
 of the function. But for clarity, we will explicitly define the
 return statement.
-
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -210,7 +208,7 @@ fahr_to_celsius <- function(temp) {
 Now that we've begun to appreciate how writing functions provides an efficient
 way to make R code re-usable and modular, we should note that it is important
 to ensure that functions only work in their intended use-cases. Checking
-function parameters is related to the concept of *defensive programming*.
+function parameters is related to the concept of _defensive programming_.
 Defensive programming encourages us to frequently check conditions and throw an
 error if something is wrong. These checks are referred to as assertion
 statements because we want to assert some condition is `TRUE` before proceeding.
@@ -463,7 +461,7 @@ calcGDP <- function(dat, year=NULL, country=NULL) {
 ```
 
 Here we've added two arguments, `year`, and `country`. We've set
-*default arguments* for both as `NULL` using the `=` operator
+_default arguments_ for both as `NULL` using the `=` operator
 in the function definition. This means that those arguments will
 take on those values unless the user specifies otherwise.
 
@@ -505,7 +503,6 @@ This is called "pass-by-value" and it makes writing code much safer:
 you can always be sure that whatever changes you make within the
 body of the function, stay inside the body of the function.
 
-
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::::  callout
@@ -518,7 +515,6 @@ of the function's execution. When we call `calcGDP()`, the variables `dat`,
 `gdp` and `new` only exist inside the body of the function. Even if we
 have variables of the same name in our interactive R session, they are
 not modified in any way when executing a function.
-
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -555,8 +551,6 @@ GDP for New Zealand in 1987: 65050008703
 
 GDP for New Zealand in 1952: 21058193787
 
-
-
 :::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -585,7 +579,7 @@ Write a function called `fence()` that takes two vectors as arguments, called
 fence(text=best_practice, wrapper="***")
 ```
 
-*Note:* the `paste()` function has an argument called `sep`, which specifies
+_Note:_ the `paste()` function has an argument called `sep`, which specifies
 the separator between text. The default is a space: " ". The default for
 `paste0()` is no space "".
 
@@ -627,7 +621,6 @@ comfortable writing functions in R, you can learn more by reading the
 [R Language Manual][man] or this [chapter] from
 [Advanced R Programming][adv-r] by Hadley Wickham.
 
-
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::::  callout
@@ -647,7 +640,7 @@ like this:
 2. Comment parts of the function to document its behaviour
 3. Load in the source file
 4. Experiment with it in the console to make sure it behaves
-  as you expect
+ as you expect
 5. Make any necessary bug fixes
 6. Rinse and repeat.
 
@@ -664,7 +657,6 @@ loading someone else's functions (or your own one day!) through
 
 Formal automated tests can be written using the [testthat] package.
 
-
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 [man]: https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Environment-objects
@@ -672,7 +664,6 @@ Formal automated tests can be written using the [testthat] package.
 [adv-r]: https://adv-r.had.co.nz/
 [roxygen2]: https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html
 [testthat]: https://r-pkgs.had.co.nz/tests.html
-
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 

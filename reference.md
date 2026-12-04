@@ -1,5 +1,5 @@
 ---
-title: 'Reference'
+title: Reference
 ---
 
 ## Reference
@@ -27,7 +27,7 @@ title: 'Reference'
   stored in a variable named to the left.
 - `ls` lists all variables and functions you've created
 - `rm` can be used to remove them
-- When assigning values to function arguments, you *must* use `=`.
+- When assigning values to function arguments, you _must_ use `=`.
 
 ## [Project management with RStudio](episodes/02-project-intro.Rmd)
 
@@ -57,20 +57,20 @@ Individual values in R must be one of 5 **data types**, multiple values can be g
 - `typeof(object)` gives information about an items data type.
 
 - There are 5 main data types:
-  
+
   - `?numeric` real (decimal) numbers
   - `?integer` whole numbers only
   - `?character` text
   - `?complex` complex numbers
   - `?logical` TRUE or FALSE values
-  
+
   **Special types:**
-  
+
   - `?NA` missing values
   - `?NaN` "not a number" for undefined values (e.g. `0/0`).
   - `?Inf`, `-Inf` infinity.
   - `?NULL` a data structure that doesn't exist
-  
+
   `NA` can occur in any atomic vector. `NaN`, and `Inf` can only
   occur in complex, integer or numeric type vectors. Atomic vectors
   are the building blocks for all other data structures. A `NULL` value
@@ -93,7 +93,7 @@ behaviour of R).
 **[Vectors](episodes/04-data-structures-part1.Rmd)**
 
 - `?vector()` All items in a vector must be the same type.
-- Items can be converted from one type to another using *coercion*.
+- Items can be converted from one type to another using _coercion_.
 - The concatenate function 'c()' will append items to a vector.
 - `seq(from=0, to=1, by=1)` will create a sequence of numbers.
 - Items in a vector can be named using the `names()` function.
@@ -144,21 +144,21 @@ behaviour of R).
 ## [Subsetting data](episodes/06-data-subsetting.Rmd)
 
 - Elements can be accessed by:
-  
+
   - Index
   - Name
   - Logical vectors
 
 - `[` single square brackets:
-  
-  - *extract* single elements or *subset* vectors
+
+  - _extract_ single elements or _subset_ vectors
   - e.g.`x[1]` extracts the first item from vector x.
-  - *extract* single elements of a list. The returned value will be another `list()`.
-  - *extract* columns from a data.frame
+  - _extract_ single elements of a list. The returned value will be another `list()`.
+  - _extract_ columns from a data.frame
 
 - `[` with two arguments to:
-  
-  - *extract* rows and/or columns of
+
+  - _extract_ rows and/or columns of
     - matrices
     - data.frames
     - e.g. `x[1,2]` will extract the value in row 1, column 2.
@@ -204,7 +204,7 @@ behaviour of R).
 - `*` applies element-wise to matrices
 - `%*%` for true matrix multiplication
 - `any()` will return `TRUE` if any element of a vector is `TRUE`
-- `all()` will return `TRUE` if *all* elements of a vector are `TRUE`
+- `all()` will return `TRUE` if _all_ elements of a vector are `TRUE`
 
 ## [Functions explained](episodes/10-functions.Rmd)
 
@@ -233,8 +233,8 @@ behaviour of R).
 ## [Dataframe manipulation with tidyr](episodes/13-tidyr.Rmd)
 
 - `library(tidyr)`
-- `?pivot_longer` convert data from *wide* to *long* format.
-- `?pivot_wider` convert data from *long* to *wide* format.
+- `?pivot_longer` convert data from _wide_ to _long_ format.
+- `?pivot_wider` convert data from _long_ to _wide_ format.
 - `?separate` split a single value into multiple values.
 - `?unite` merge multiple values into a single value.
 

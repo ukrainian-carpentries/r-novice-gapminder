@@ -36,7 +36,7 @@ Some suggested paths through the material are:
 - 05 Exploring Data Frames
 - 06 Subsetting Data
 - 09 Vectorization
-- 08 Creating Publication-Quality Graphics with ggplot2 *OR*
+- 08 Creating Publication-Quality Graphics with ggplot2 _OR_
   13 Dataframe Manipulation with dplyr
 - 15 Producing Reports With knitr
 
@@ -82,7 +82,7 @@ cats <- data.frame(coat = c("calico", "black", "tabby"),
 ```
 
 This option can be turned off and on in the following menu setting:
-Tools -> Global Options -> Code -> Display -> Enable preview of named and hexadecimal colors (under "Syntax") 
+Tools -> Global Options -> Code -> Display -> Enable preview of named and hexadecimal colors (under "Syntax")
 
 ## Pulling in Data
 

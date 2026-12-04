@@ -45,8 +45,7 @@ x
 
 ## Atomic vectors
 
-In R, simple vectors containing character strings, numbers, or logical values are called *atomic* vectors because they can't be further simplified.
-
+In R, simple vectors containing character strings, numbers, or logical values are called _atomic_ vectors because they can't be further simplified.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -168,13 +167,12 @@ named numeric(0)
 In many programming languages (C and Python, for example), the first
 element of a vector has an index of 0. In R, the first element is 1.
 
-
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 ## Skipping and removing elements
 
 If we use a negative number as the index of a vector, R will return
-every element *except* for the one specified:
+every element _except_ for the one specified:
 
 
 ``` r
@@ -392,9 +390,9 @@ located in Asia **or** Europe **and** have life expectancies within a certain
 range. Several operations for combining logical vectors exist in R:
 
 - `&`, the "logical AND" operator: returns `TRUE` if both the left and right
-  are `TRUE`.
+ are `TRUE`.
 - `|`, the "logical OR" operator: returns `TRUE`, if either the left or right
-  (or both) are `TRUE`.
+ (or both) are `TRUE`.
 
 You may sometimes see `&&` and `||` instead of `&` and `|`. These two-character operators
 only look at the first element of each vector and ignore the
@@ -403,15 +401,14 @@ operators in data analysis; save them
 for programming, i.e. deciding whether to execute a statement.
 
 - `!`, the "logical NOT" operator: converts `TRUE` to `FALSE` and `FALSE` to
-  `TRUE`. It can negate a single logical condition (eg `!TRUE` becomes
-  `FALSE`), or a whole vector of conditions(eg `!c(TRUE, FALSE)` becomes
-  `c(FALSE, TRUE)`).
+ `TRUE`. It can negate a single logical condition (eg `!TRUE` becomes
+ `FALSE`), or a whole vector of conditions(eg `!c(TRUE, FALSE)` becomes
+ `c(FALSE, TRUE)`).
 
 Additionally, you can compare the elements within a single vector using the
 `all` function (which returns `TRUE` if every element of the vector is `TRUE`)
 and the `any` function (which returns `TRUE` if one or more elements of the
 vector are `TRUE`).
-
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -556,7 +553,7 @@ shorter object length
 6.2 7.1 4.8 7.5 
 ```
 
-R did *something*, but it gave us a warning that we ought to pay attention to - and it apparently *gave us the wrong answer* (the `"c"` element is still included in the vector)!
+R did _something_, but it gave us a warning that we ought to pay attention to - and it apparently _gave us the wrong answer_ (the `"c"` element is still included in the vector)!
 
 So what does `!=` actually do in this case? That's an excellent question.
 
@@ -585,15 +582,15 @@ argument. What happens when you compare vectors of different lengths?
 
 ![](fig/06-rmd-inequality.1.png){alt='Inequality testing'}
 
-When one vector is shorter than the other, it gets *recycled*:
+When one vector is shorter than the other, it gets _recycled_:
 
 ![](fig/06-rmd-inequality.2.png){alt='Inequality testing: results of recycling'}
 
 In this case R **repeats** `c("a", "c")` as many times as necessary to match `names(x)`, i.e. we get `c("a","c","a","c","a")`. Since the recycled `"a"`
 doesn't match the third element of `names(x)`, the value of `!=` is `TRUE`.
-Because in this case the longer vector length (5) isn't a multiple of the shorter vector length (2), R printed a warning message. If we had been unlucky and `names(x)` had contained six elements, R would *silently* have done the wrong thing (i.e., not what we intended it to do). This recycling rule can can introduce hard-to-find and subtle bugs!
+Because in this case the longer vector length (5) isn't a multiple of the shorter vector length (2), R printed a warning message. If we had been unlucky and `names(x)` had contained six elements, R would _silently_ have done the wrong thing (i.e., not what we intended it to do). This recycling rule can can introduce hard-to-find and subtle bugs!
 
-The way to get R to do what we really want (match *each* element of the left argument with *all* of the elements of the right argument) it to use the `%in%` operator. The `%in%` operator goes through each element of its left argument, in this case the names of `x`, and asks, "Does this element occur in the second argument?". Here, since we want to *exclude* values, we also need a `!` operator to change "in" to "not in":
+The way to get R to do what we really want (match _each_ element of the left argument with _all_ of the elements of the right argument) it to use the `%in%` operator. The `%in%` operator goes through each element of its left argument, in this case the names of `x`, and asks, "Does this element occur in the second argument?". Here, since we want to _exclude_ values, we also need a `!` operator to change "in" to "not in":
 
 
 ``` r
@@ -639,9 +636,9 @@ and explain how they (don't) work.
 ## Solution to challenge 3
 
 - The **wrong** way to do this problem is `countries==seAsia`. This
-  gives a warning (`"In countries == seAsia : longer object length is not a multiple of shorter object length"`) and the wrong answer (a vector of all
-  `FALSE` values), because none of the recycled values of `seAsia` happen
-  to line up correctly with matching values in `country`.
+ gives a warning (`"In countries == seAsia : longer object length is not a multiple of shorter object length"`) and the wrong answer (a vector of all
+ `FALSE` values), because none of the recycled values of `seAsia` happen
+ to line up correctly with matching values in `country`.
 - The **clunky** (but technically correct) way to do this problem is
 
 
@@ -655,9 +652,7 @@ gives the correct values, but hopefully you can see how awkward it
 is (what if we wanted to select countries from a much longer list?).
 
 - The best way to do this problem is `countries %in% seAsia`, which
-  is both correct and easy to type (and read).
-  
-  
+ is both correct and easy to type (and read).
 
 :::::::::::::::::::::::::
 
@@ -671,10 +666,10 @@ or undefined data.
 There are a number of special functions you can use to filter out this data:
 
 - `is.na` will return all positions in a vector, matrix, or data.frame
-  containing `NA` (or `NaN`)
+ containing `NA` (or `NaN`)
 - likewise, `is.nan`, and `is.infinite` will do the same for `NaN` and `Inf`.
 - `is.finite` will return all positions in a vector, matrix, or data.frame
-  that do not contain `NA`, `NaN` or `Inf`.
+ that do not contain `NA`, `NaN` or `Inf`.
 - `na.omit` will filter out all missing values from a vector
 
 ## Factor subsetting
@@ -775,7 +770,7 @@ m[3,]
 [1] -0.8356286  0.5757814  1.1249309  0.9189774
 ```
 
-If you want to keep the output as a matrix, you need to specify a *third* argument;
+If you want to keep the output as a matrix, you need to specify a _third_ argument;
 `drop = FALSE`:
 
 
@@ -824,7 +819,7 @@ m[5]
 ```
 
 This usually isn't useful, and often confusing to read. However it is useful to note that matrices
-are laid out in *column-major format* by default. That is the elements of the
+are laid out in _column-major format_ by default. That is the elements of the
 vector are arranged column-wise:
 
 
@@ -889,8 +884,6 @@ D. `m[2,c(4,5)]`
 
 D
 
-
-
 :::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -900,8 +893,8 @@ D
 Now we'll introduce some new subsetting operators. There are three functions
 used to subset lists. We've already seen these when learning about atomic vectors and matrices:  `[`, `[[`, and `$`.
 
-Using `[` will always return a list. If you want to *subset* a list, but not
-*extract* an element, then you will likely use `[`.
+Using `[` will always return a list. If you want to _subset_ a list, but not
+_extract_ an element, then you will likely use `[`.
 
 
 ``` r
@@ -914,7 +907,7 @@ $a
 [1] "Software Carpentry"
 ```
 
-This returns a *list with one element*.
+This returns a _list with one element_.
 
 We can subset elements of a list exactly the same way as atomic
 vectors using `[`. Comparison operations however won't work as
@@ -1104,7 +1097,7 @@ head(gapminder[3])
 6 14880372
 ```
 
-Similarly, `[[` will act to extract *a single column*:
+Similarly, `[[` will act to extract _a single column_:
 
 
 ``` r
@@ -1163,41 +1156,41 @@ be changed with the third argument, `drop = FALSE`).
 Fix each of the following common data frame subsetting errors:
 
 1. Extract observations collected for the year 1957
-  
-  
-  ``` r
-  gapminder[gapminder$year = 1957,]
-  ```
+
+
+``` r
+gapminder[gapminder$year = 1957,]
+```
 
 2. Extract all columns except 1 through to 4
-  
-  
-  ``` r
-  gapminder[,-1:4]
-  ```
+
+
+``` r
+gapminder[,-1:4]
+```
 
 3. Extract the rows where the life expectancy is longer the 80 years
-  
-  
-  ``` r
-  gapminder[gapminder$lifeExp > 80]
-  ```
+
+
+``` r
+gapminder[gapminder$lifeExp > 80]
+```
 
 4. Extract the first row, and the fourth and fifth columns
-  (`continent` and `lifeExp`).
-  
-  
-  ``` r
-  gapminder[1, 4, 5]
-  ```
+ (`continent` and `lifeExp`).
+
+
+``` r
+gapminder[1, 4, 5]
+```
 
 5. Advanced: extract rows that contain information for the years 2002
-  and 2007
-  
-  
-  ``` r
-  gapminder[gapminder$year == 2002 | 2007,]
-  ```
+ and 2007
+
+
+``` r
+gapminder[gapminder$year == 2002 | 2007,]
+```
 
 :::::::::::::::  solution
 
@@ -1206,47 +1199,47 @@ Fix each of the following common data frame subsetting errors:
 Fix each of the following common data frame subsetting errors:
 
 1. Extract observations collected for the year 1957
-  
-  
-  ``` r
-  # gapminder[gapminder$year = 1957,]
-  gapminder[gapminder$year == 1957,]
-  ```
+
+
+``` r
+# gapminder[gapminder$year = 1957,]
+gapminder[gapminder$year == 1957,]
+```
 
 2. Extract all columns except 1 through to 4
-  
-  
-  ``` r
-  # gapminder[,-1:4]
-  gapminder[,-c(1:4)]
-  ```
+
+
+``` r
+# gapminder[,-1:4]
+gapminder[,-c(1:4)]
+```
 
 3. Extract the rows where the life expectancy is longer than 80 years
-  
-  
-  ``` r
-  # gapminder[gapminder$lifeExp > 80]
-  gapminder[gapminder$lifeExp > 80,]
-  ```
+
+
+``` r
+# gapminder[gapminder$lifeExp > 80]
+gapminder[gapminder$lifeExp > 80,]
+```
 
 4. Extract the first row, and the fourth and fifth columns
-  (`continent` and `lifeExp`).
-  
-  
-  ``` r
-  # gapminder[1, 4, 5]
-  gapminder[1, c(4, 5)]
-  ```
+ (`continent` and `lifeExp`).
+
+
+``` r
+# gapminder[1, 4, 5]
+gapminder[1, c(4, 5)]
+```
 
 5. Advanced: extract rows that contain information for the years 2002
-  and 2007
-  
-  
-  ``` r
-  # gapminder[gapminder$year == 2002 | 2007,]
-  gapminder[gapminder$year == 2002 | gapminder$year == 2007,]
-  gapminder[gapminder$year %in% c(2002, 2007),]
-  ```
+ and 2007
+
+
+``` r
+# gapminder[gapminder$year == 2002 | 2007,]
+gapminder[gapminder$year == 2002 | gapminder$year == 2007,]
+gapminder[gapminder$year %in% c(2002, 2007),]
+```
 
 :::::::::::::::::::::::::
 
@@ -1259,7 +1252,7 @@ Fix each of the following common data frame subsetting errors:
 1. Why does `gapminder[1:20]` return an error? How does it differ from `gapminder[1:20, ]`?
 
 2. Create a new `data.frame` called `gapminder_small` that only contains rows 1 through 9
-  and 19 through 23. You can do this in one or two steps.
+ and 19 through 23. You can do this in one or two steps.
 
 :::::::::::::::  solution
 
@@ -1267,7 +1260,8 @@ Fix each of the following common data frame subsetting errors:
 
 1. `gapminder` is a data.frame so needs to be subsetted on two dimensions. `gapminder[1:20, ]` subsets the data to give the first 20 rows and all columns.
 
-2. 
+2.
+
 
 ``` r
 gapminder_small <- gapminder[c(1:9, 19:23),]

@@ -42,21 +42,21 @@ built from the same set of components: a **data set**,
 - **Data sets** are the data that you, the user, provide.
 
 - **Mapping aesthetics** are what connect the data to the graphics.
-  They tell ggplot2 how to use your data to affect how the graph looks,
-  such as changing what is plotted on the X or Y axis, or the size or
-  color of different data points.
+ They tell ggplot2 how to use your data to affect how the graph looks,
+ such as changing what is plotted on the X or Y axis, or the size or
+ color of different data points.
 
 - **Layers** are the actual graphical output from ggplot2. Layers
-  determine what kinds of plot are shown (scatterplot, histogram, etc.),
-  the coordinate system used (rectangular, polar, others), and other
-  important aspects of the plot. The idea of layers of graphics may
-  be familiar to you if you have used image editing programs
-  like Photoshop, Illustrator, or Inkscape.
+ determine what kinds of plot are shown (scatterplot, histogram, etc.),
+ the coordinate system used (rectangular, polar, others), and other
+ important aspects of the plot. The idea of layers of graphics may
+ be familiar to you if you have used image editing programs
+ like Photoshop, Illustrator, or Inkscape.
 
 Let's start off building an example using the gapminder data from earlier.
 The most basic function is `ggplot`, which lets R know that we're
 creating a new plot. Any of the arguments we give the `ggplot`
-function are the *global* options for the plot: they apply to all
+function are the _global_ options for the plot: they apply to all
 layers on the plot.
 
 
@@ -74,7 +74,7 @@ to be added to.
 
 Now we're going to add in the **mapping aesthetics** using the
 `aes` function. `aes` tells `ggplot` how variables in the **data**
-map to *aesthetic* properties of the figure, such as which columns
+map to _aesthetic_ properties of the figure, such as which columns
 of the data should be used for the **x** and **y** locations.
 
 
@@ -146,7 +146,7 @@ ggplot(data = gapminder, mapping = aes(x = year, y = lifeExp)) + geom_point()
 
 In the previous examples and challenge we've used the `aes` function to tell
 the scatterplot **geom** about the **x** and **y** locations of each point.
-Another *aesthetic* property we can modify is the point *color*. Modify the
+Another _aesthetic_ property we can modify is the point _color_. Modify the
 code from the previous challenge to **color** the points by the "continent"
 column. What trends do you see in the data? Are they what you expected?
 
@@ -199,7 +199,7 @@ ggplot(data = gapminder, mapping = aes(x=year, y=lifeExp, group=country, color=c
 
 <img src="fig/08-plot-ggplot2-rendered-lifeExp-line-by-1.png" alt="" style="display: block; margin: auto;" />
 
-We've added the **group** *aesthetic*, which tells `ggplot` to draw a line for each
+We've added the **group** _aesthetic_, which tells `ggplot` to draw a line for each
 country.
 
 But what if we want to visualize both lines and points on the plot? We can
@@ -214,7 +214,7 @@ ggplot(data = gapminder, mapping = aes(x=year, y=lifeExp, group=country, color=c
 <img src="fig/08-plot-ggplot2-rendered-lifeExp-line-point-1.png" alt="" style="display: block; margin: auto;" />
 
 It's important to note that each layer is drawn on top of the previous layer. In
-this example, the points have been drawn *on top of* the lines. Here's a
+this example, the points have been drawn _on top of_ the lines. Here's a
 demonstration:
 
 
@@ -225,7 +225,7 @@ ggplot(data = gapminder, mapping = aes(x=year, y=lifeExp, group=country)) +
 
 <img src="fig/08-plot-ggplot2-rendered-lifeExp-layer-example-1-1.png" alt="" style="display: block; margin: auto;" />
 
-In this example, the *aesthetic* mapping of **color** has been moved from the
+In this example, the _aesthetic_ mapping of **color** has been moved from the
 global plot options in `ggplot` to the `geom_line` layer so it no longer applies
 to the points. Now we can clearly see that the points are drawn on top of the
 lines.
@@ -234,8 +234,7 @@ lines.
 
 ## Tip: Setting an aesthetic to a value instead of a mapping
 
-So far, we've seen how to use an aesthetic (such as **color**) as a *mapping* to a variable in the data. For example, when we use `geom_line(mapping = aes(color=continent))`, ggplot will give a different color to each continent. But what if we want to change the color of all lines to blue? You may think that `geom_line(mapping = aes(color="blue"))` should work, but it doesn't. Since we don't want to create a mapping to a specific variable, we can move the color specification outside of the `aes()` function, like this: `geom_line(color="blue")`.
-
+So far, we've seen how to use an aesthetic (such as **color**) as a _mapping_ to a variable in the data. For example, when we use `geom_line(mapping = aes(color=continent))`, ggplot will give a different color to each continent. But what if we want to change the color of all lines to blue? You may think that `geom_line(mapping = aes(color="blue"))` should work, but it doesn't. Since we don't want to create a mapping to a specific variable, we can move the color specification outside of the `aes()` function, like this: `geom_line(color="blue")`.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -279,9 +278,9 @@ ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp)) +
 
 Currently it's hard to see the relationship between the points due to some strong
 outliers in GDP per capita. We can change the scale of units on the x axis using
-the *scale* functions. These control the mapping between the data values and
+the _scale_ functions. These control the mapping between the data values and
 visual values of an aesthetic. We can also modify the transparency of the
-points, using the *alpha* function, which is especially helpful when you have
+points, using the _alpha_ function, which is especially helpful when you have
 a large amount of data which is very clustered.
 
 
@@ -301,8 +300,7 @@ The `scale_x_log10` function applied a transformation to the coordinate system o
 
 ## Tip Reminder: Setting an aesthetic to a value instead of a mapping
 
-Notice that we used `geom_point(alpha = 0.5)`. As the previous tip mentioned, using a setting outside of the `aes()` function will cause this value to be used for all points, which is what we want in this case. But just like any other aesthetic setting, *alpha* can also be mapped to a variable in the data. For example, we can give a different transparency to each continent with `geom_point(mapping = aes(alpha = continent))`.
-
+Notice that we used `geom_point(alpha = 0.5)`. As the previous tip mentioned, using a setting outside of the `aes()` function will cause this value to be used for all points, which is what we want in this case. But just like any other aesthetic setting, _alpha_ can also be mapped to a variable in the data. For example, we can give a different transparency to each continent with `geom_point(mapping = aes(alpha = continent))`.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -321,7 +319,7 @@ ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp)) +
 
 <img src="fig/08-plot-ggplot2-rendered-lm-fit-1.png" alt="Scatter plot of life expectancy vs GDP per capita with a blue trend line summarising the relationship between variables, and gray shaded area indicating 95% confidence intervals for that trend line." style="display: block; margin: auto;" />
 
-We can make the line thicker by *setting* the **linewidth** aesthetic in the
+We can make the line thicker by _setting_ the **linewidth** aesthetic in the
 `geom_smooth` layer:
 
 
@@ -336,7 +334,7 @@ ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp)) +
 
 <img src="fig/08-plot-ggplot2-rendered-lm-fit2-1.png" alt="Scatter plot of life expectancy vs GDP per capita with a trend line summarising the relationship between variables. The blue trend line is slightly thicker than in the previous figure." style="display: block; margin: auto;" />
 
-There are two ways an *aesthetic* can be specified. Here we *set* the **linewidth** aesthetic by passing it as an argument to `geom_smooth` and it is applied the same to the whole `geom`. Previously in the lesson we've used the `aes` function to define a *mapping* between data variables and their visual representation.
+There are two ways an _aesthetic_ can be specified. Here we _set_ the **linewidth** aesthetic by passing it as an argument to `geom_smooth` and it is applied the same to the whole `geom`. Previously in the lesson we've used the `aes` function to define a _mapping_ between data variables and their visual representation.
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
@@ -425,7 +423,6 @@ in the Americas.  This includes 25 countries, which will begin to
 clutter the figure.  Note that we apply a "theme" definition to rotate
 the x-axis labels to maintain readability.  Nearly everything in
 ggplot2 is customizable.
-
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -543,7 +540,6 @@ ggplot(data = gapminder, mapping = aes(x = continent, y = lifeExp, fill = contin
 [cheat]: https://www.rstudio.org/links/data_visualization_cheat_sheet
 [cheat_all]: https://www.rstudio.com/resources/cheatsheets/
 [ggplot-doc]: https://ggplot2.tidyverse.org/reference/
-
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 

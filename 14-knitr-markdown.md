@@ -48,7 +48,7 @@ more time on your analyses instead of writing reports.
 
 ## Literate programming
 
-Ideally, such analysis reports are *reproducible* documents: If an
+Ideally, such analysis reports are _reproducible_ documents: If an
 error is discovered, or if some additional subjects are added to the
 data, you can just re-compile the report and get the new or corrected
 results rather than having to reconstruct figures, paste them into
@@ -89,14 +89,13 @@ output: html_document
 ```
 
 You can delete any of those fields if you don't want them
-included. The double-quotes aren't strictly *necessary* in this case.
+included. The double-quotes aren't strictly _necessary_ in this case.
 They're mostly needed if you want to include a colon in the title.
 
 RStudio creates the document with some example text to get you
 started. Note below that there are chunks like
 
-<pre>
-&#96;&#96;&#96;{r}
+<pre>&#96;&#96;{r}
 summary(cars)
 &#96;&#96;&#96;
 </pre>
@@ -108,14 +107,14 @@ by their results. More on this later.
 
 Markdown is a system for writing web pages by marking up the text much
 as you would in an email rather than writing html code. The marked-up
-text gets *converted* to html, replacing the marks with the proper
+text gets _converted_ to html, replacing the marks with the proper
 html code.
 
 For now, let's delete all of the stuff that's there and write a bit of
 markdown.
 
 You make things **bold** using two asterisks, like this: `**bold**`,
-and you make things *italics* by using underscores, like this:
+and you make things _italics_ by using underscores, like this:
 `_italics_`.
 
 You can make a bulleted list by writing a list with hyphens or
@@ -145,7 +144,7 @@ Each will appear as:
 - italics with underscores
 - code-type font with backticks
 
-You can use whatever method you prefer, but *be consistent*. This maintains the
+You can use whatever method you prefer, but _be consistent_. This maintains the
 readability of your code.
 
 You can make a numbered list by just using numbers. You can even use the
@@ -173,7 +172,7 @@ with some number of `#` symbols:
 #### Sub-sub section
 ```
 
-You *compile* the R Markdown document to an html webpage by clicking
+You _compile_ the R Markdown document to an html webpage by clicking
 the "Knit" button in the upper-left.
 
 :::::::::::::::::::::::::::::::::::::::  challenge
@@ -214,8 +213,6 @@ This report uses the *gapminder* dataset, which has columns that include:
 
 Then click the 'Knit' button on the toolbar to generate an html document (webpage).
 
-
-
 :::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -251,8 +248,7 @@ figures will be inserted in the final document.
 
 The main code chunks look like this:
 
-<pre>
-&#96;&#96;&#96;{r load_data}
+<pre>&#96;&#96;{r load_data}
 gapminder <- read.csv("gapminder.csv")
 &#96;&#96;&#96;
 </pre>
@@ -261,8 +257,7 @@ That is, you place a chunk of R code between <code>\`\`\`{r chunk\_name}</code>
 and <code>\`\`\`</code>. You should give each chunk
 a unique name, as they will help you to fix errors and, if any graphs are
 produced, the file names are based on the name of the code chunk that
-produced them. You can create code chunks quickly in RStudio using the shortcuts
-<kbd>Ctrl</kbd>\+<kbd>Alt</kbd>\+<kbd>I</kbd> on Windows and Linux, or <kbd>Cmd</kbd>\+<kbd>Option</kbd>\+<kbd>I</kbd> on Mac.
+produced them. You can create code chunks quickly in RStudio using the shortcuts <kbd>Ctrl</kbd>\+<kbd>Alt</kbd>\+<kbd>I</kbd> on Windows and Linux, or <kbd>Cmd</kbd>\+<kbd>Option</kbd>\+<kbd>I</kbd> on Mac.
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
@@ -278,20 +273,17 @@ Add code chunks to:
 
 ## Solution to Challenge 2
 
-<pre>
-&#96;&#96;&#96;{r load-ggplot2}
+<pre>&#96;&#96;{r load-ggplot2}
 library("ggplot2")
 &#96;&#96;&#96;
 </pre>
 
-<pre>
-&#96;&#96;&#96;{r read-gapminder-data}
+<pre>&#96;&#96;{r read-gapminder-data}
 gapminder <- read.csv("gapminder.csv")
 &#96;&#96;&#96;
 </pre>
 
-<pre>
-&#96;&#96;&#96;{r make-plot}
+<pre>&#96;&#96;{r make-plot}
 plot(lifeExp ~ year, data = gapminder)
 &#96;&#96;&#96;
 </pre>
@@ -329,18 +321,16 @@ treated. Here are some examples:
 
 So you might write:
 
-<pre>
-&#96;&#96;&#96;{r load_libraries, echo=FALSE, message=FALSE}
+<pre>&#96;&#96;{r load_libraries, echo=FALSE, message=FALSE}
 library("dplyr")
 library("ggplot2")
 &#96;&#96;&#96;
 </pre>
 
 Often there will be particular options that you'll want to use
-repeatedly; for this, you can set *global* chunk options, like so:
+repeatedly; for this, you can set _global_ chunk options, like so:
 
-<pre>
-&#96;&#96;&#96;{r global_options, echo=FALSE}
+<pre>&#96;&#96;{r global_options, echo=FALSE}
 knitr::opts_chunk$set(fig.path="Figs/", message=FALSE, warning=FALSE,
                       echo=FALSE, results="hide", fig.width=11)
 &#96;&#96;&#96;
@@ -365,8 +355,7 @@ code.
 
 ## Solution to Challenge 3
 
-<pre>
-&#96;&#96;&#96;{r echo = FALSE, fig.width = 3}
+<pre>&#96;&#96;{r echo = FALSE, fig.width = 3}
 plot(faithful)
 &#96;&#96;&#96;
 </pre>
@@ -381,10 +370,9 @@ of the "Help" field in the toolbar at the top of RStudio.
 
 ## Inline R code
 
-You can make *every* number in your report reproducible. Use
-<code>\`r</code> and <code>\`</code> for an in-line code chunk,
-like so: ``` `r round(some_value, 2)` ```. The code will be
-executed and replaced with the *value* of the result.
+You can make _every_ number in your report reproducible. Use <code>\`r</code> and <code>\`</code> for an in-line code chunk,
+like so: ` `r round(some_value, 2)` `. The code will be
+executed and replaced with the _value_ of the result.
 
 Don't let these in-line chunks get split across lines.
 
@@ -410,7 +398,7 @@ Try out a bit of in-line R code.
 
 ## Solution to Challenge 4
 
-Here's some inline code to determine that 2 + 2 = ``4``.
+Here's some inline code to determine that 2 + 2 = 4.
 
 :::::::::::::::::::::::::
 
