@@ -1,8 +1,8 @@
 ---
-title: Discussion
+title: Обговорення
 ---
 
-Please see [our other R lesson][r-gap] for a different presentation of these concepts.
+Будь ласка, перегляньте [інший урок R][r-gap] для альтернативної подачі цих понять.
 
 [r-gap]: https://swcarpentry.github.io/r-novice-gapminder/
 

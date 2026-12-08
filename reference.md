@@ -1,73 +1,72 @@
 ---
-title: Reference
+title: 'Довідка'
 ---
 
-## Reference
+## Довідка
 
-## [Introduction to R and RStudio](episodes/01-rstudio-intro.Rmd)
+## [Вступ до R та RStudio] (episodes/01-rstudio-intro.Rmd)
 
-- Use the escape key to cancel incomplete commands or running code
-  (Ctrl+C) if you're using R from the shell.
-- Basic arithmetic operations follow standard order of precedence:
-  - Brackets: `(`, `)`
-  - Exponents: `^` or `**`
-  - Divide: `/`
-  - Multiply: `*`
-  - Add: `+`
-  - Subtract: `-`
-- Scientific notation is available, e.g: `2e-3`
-- Anything to the right of a `#` is a comment, R will ignore this!
-- Functions are denoted by `function_name()`. Expressions inside the
-  brackets are evaluated before being passed to the function, and
-  functions can be nested.
-- Mathematical functions: `exp`, `sin`, `log`, `log10`, `log2` etc.
-- Comparison operators: `<`, `<=`, `>`, `>=`, `==`, `!=`
-- Use `all.equal` to compare numbers!
-- `<-` is the assignment operator. Anything to the right is evaluate, then
-  stored in a variable named to the left.
-- `ls` lists all variables and functions you've created
-- `rm` can be used to remove them
-- When assigning values to function arguments, you _must_ use `=`.
+- Використовуйте клавішу escape, щоб скасувати незавершені команди або запустити код
+  (Ctrl+C), якщо ви використовуєте R з Shell.
+- Арифметичні операції дотримуються стандартного порядку пріоритету:
+  - Дужки: `(`, `)`
+  - Показники степеня: `^` або `**`
+  - Ділення: `/`
+  - Множення: `*`
+  - Додавання: `+`
+  - Віднімання: `-`
+- Доступний експоненційний запис, наприклад: `2e-3`
+- Все, що знаходиться праворуч від `#`, є коментарем, R ігнорує це!
+- Функції позначають `function_name()`. Вирази всередині
+  дужок оцінюватимуться до переходу до функції, а функції
+  можуть бути вбудовані.
+- Математичні функції: `exp`, `sin`, `log`, `log10`, `log2` тощо.
+- Оператори порівняння: `<`, `<=`, `>`, `>=`, `==`, `! =`
+- Використовуйте "all.equal", щоб порівняти числа!
+- `<-` це оператор призначення. Все, що знаходиться праворуч, оцінюється, потім
+  зберігається у змінній, названої зліва.
+- `ls` перелічує всі створені вами змінні та функції
+- `rm` може бути використаний, щоб їх видалити
+- При встановленні значень для аргументів функції, ви _маєте_ використовувати `=`.
 
-## [Project management with RStudio](episodes/02-project-intro.Rmd)
+## [Управління проєктами за допомогою RStudio] (episodes/02-project-intro.Rmd)
 
-- To create a new project, go to File -> New Project
-- Install the `packrat` package to create self-contained projects
-- `install.packages` to install packages from CRAN
-- `library` to load a package into R
-- `packrat::status` to check whether all packages referenced in your
-  scripts have been installed.
+- Щоб створити новий проєкт, перейдіть до файлу -> Новий проєкт
+- Встановіть пакет `packrat`, щоб створити незалежні проєкти
+- `install.packages` для встановлення пакетів від CRAN
+- `library` для завантаження пакету в R
+- `packrat::status`, щоб перевірити, чи були встановлені всі пакети,  які згадані у ваших скриптах.
 
-## [Seeking help](episodes/03-seeking-help.Rmd)
+## [Пошук допомоги](episodes/03-seeking-help.Rmd)
 
-- To access help for a function type `?function_name` or `help(function_name)`
-- Use quotes for special operators e.g. `?"+"`
-- Use fuzzy search if you can't remember a name '??search\_term'
-- [CRAN task views](https://cran.at.r-project.org/web/views) are a good starting point.
-- [Stack Overflow](https://stackoverflow.com/) is a good place to get help with your code.
-  - `?dput` will dump data you are working from so others can load it easily.
-  - `sessionInfo()` will give details of your setup that others may need for debugging.
+- Щоб отримати доступ до довідки для типу функції `?function_name` або `help (function_name) `
+- Використовуйте лапки для спеціальних операторів, наприклад `?» +"`
+- Використовуйте нечіткий пошук, якщо ви не можете запам'ятати ім'я '??search\_term'
+- [Перегляди завдань CRAN] (https://cran.at.r-project.org/web/views) є гарним початком.
+- [Переповнення стека] (https://stackoverflow.com/) - це гарне місце, щоб отримати допомогу з кодом.
+  - `?dput` вивантажить дані, з якими ви зараз працюєте, щоб інші могли легко їх завантажити.
+  - `sessionInfo()` дає детальну інформацію про ваші налаштування, які можуть знадобитися іншим для налагодження програм.
 
-## [Data structures](episodes/04-data-structures-part1.Rmd)
+## [Структури даних] (episodes/04-data-structures-part1.Rmd)
 
-Individual values in R must be one of 5 **data types**, multiple values can be grouped in **data structures**.
+Індивідуальні значення в R мають належати до одного із 5 **типів даних**, кілька значень можна згрупувати в **структурах даних**.
 
-**Data types**
+**Типи даних**
 
-- `typeof(object)` gives information about an items data type.
+- `typeof (object) `дає інформацію про тип даних елементів.
 
-- There are 5 main data types:
+- Існує 5 основних типів даних:
 
-  - `?numeric` real (decimal) numbers
-  - `?integer` whole numbers only
-  - `?character` text
-  - `?complex` complex numbers
-  - `?logical` TRUE or FALSE values
+  - `?numeric` дійсні (десяткові) числа
+  - `?integer` лише цілі числа
+  - `?character` текст
+  - `?complex` комплексні числа
+  - `?logical` значення TRUE або FALSE
 
-  **Special types:**
+  **Особливі типи:**
 
-  - `?NA` missing values
-  - `?NaN` "not a number" for undefined values (e.g. `0/0`).
+  - `?NA` відсутні значення
+  - `?NaN` "не є числом" для невизначених значень (наприклад, `0/0`).
   - `?Inf`, `-Inf` infinity.
   - `?NULL` a data structure that doesn't exist
 
@@ -143,24 +142,24 @@ behaviour of R).
 
 ## [Subsetting data](episodes/06-data-subsetting.Rmd)
 
-- Elements can be accessed by:
+- Доступ до елементів можна отримати за допомогою:
 
-  - Index
-  - Name
-  - Logical vectors
+  - Індексу
+  - Імені
+  - Логічних векторів
 
-- `[` single square brackets:
+- `[` поодинокі квадратні дужки:
 
-  - _extract_ single elements or _subset_ vectors
-  - e.g.`x[1]` extracts the first item from vector x.
-  - _extract_ single elements of a list. The returned value will be another `list()`.
-  - _extract_ columns from a data.frame
+  - _отримання_ окремих елементів або _вибірки_ векторів
+  - наприклад: `x [1] `витягує перший елемент з вектора x.
+  - _отримання_ окремих елементів списку. Повернуте значення буде іншим списком `list()`.
+  - _отримання стовпців_ з data.frame
 
-- `[` with two arguments to:
+- `[` з двома аргументами:
 
-  - _extract_ rows and/or columns of
-    - matrices
-    - data.frames
+  - _отримання_ рядків та/або стовпців
+    - матриці
+    - фрейми даних
     - e.g. `x[1,2]` will extract the value in row 1, column 2.
     - e.g. `x[2,:]` will extract the entire second column of values.
 

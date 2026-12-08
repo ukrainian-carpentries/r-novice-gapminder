@@ -196,7 +196,7 @@ a
 
 ## Tip: some useful functions for logical vectors
 
-`any()` will return `TRUE` if _any_ element of a vector is `TRUE`.\
+`any()` will return `TRUE` if _any_ element of a vector is `TRUE`.  
 `all()` will return `TRUE` if _all_ elements of a vector are `TRUE`.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::

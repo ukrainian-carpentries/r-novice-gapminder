@@ -32,7 +32,7 @@ Most people tend to organize their projects like this:
 
 ![](fig/bad_layout.png){alt='Screenshot of file manager demonstrating bad project organisation'}
 
-There are many reasons why we should _ALWAYS_ avoid this:
+There are many reasons why we should *ALWAYS* avoid this:
 
 1. It is really hard to tell which version of your data is
   the original and which is the modified;
@@ -190,7 +190,7 @@ ls -lh data/gapminder_data.csv
 ```
 
 ``` output
--rw-r--r-- 1 root root 80K Dec  8 12:50 data/gapminder_data.csv
+-rw-r--r-- 1 root root 80K Dec  8 22:33 data/gapminder_data.csv
 ```
 
 The file size is 80K.

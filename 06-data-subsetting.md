@@ -390,9 +390,9 @@ located in Asia **or** Europe **and** have life expectancies within a certain
 range. Several operations for combining logical vectors exist in R:
 
 - `&`, the "logical AND" operator: returns `TRUE` if both the left and right
- are `TRUE`.
+  are `TRUE`.
 - `|`, the "logical OR" operator: returns `TRUE`, if either the left or right
- (or both) are `TRUE`.
+  (or both) are `TRUE`.
 
 You may sometimes see `&&` and `||` instead of `&` and `|`. These two-character operators
 only look at the first element of each vector and ignore the
@@ -401,9 +401,9 @@ operators in data analysis; save them
 for programming, i.e. deciding whether to execute a statement.
 
 - `!`, the "logical NOT" operator: converts `TRUE` to `FALSE` and `FALSE` to
- `TRUE`. It can negate a single logical condition (eg `!TRUE` becomes
- `FALSE`), or a whole vector of conditions(eg `!c(TRUE, FALSE)` becomes
- `c(FALSE, TRUE)`).
+  `TRUE`. It can negate a single logical condition (eg `!TRUE` becomes
+  `FALSE`), or a whole vector of conditions(eg `!c(TRUE, FALSE)` becomes
+  `c(FALSE, TRUE)`).
 
 Additionally, you can compare the elements within a single vector using the
 `all` function (which returns `TRUE` if every element of the vector is `TRUE`)
@@ -636,9 +636,9 @@ and explain how they (don't) work.
 ## Solution to challenge 3
 
 - The **wrong** way to do this problem is `countries==seAsia`. This
- gives a warning (`"In countries == seAsia : longer object length is not a multiple of shorter object length"`) and the wrong answer (a vector of all
- `FALSE` values), because none of the recycled values of `seAsia` happen
- to line up correctly with matching values in `country`.
+  gives a warning (`"In countries == seAsia : longer object length is not a multiple of shorter object length"`) and the wrong answer (a vector of all
+  `FALSE` values), because none of the recycled values of `seAsia` happen
+  to line up correctly with matching values in `country`.
 - The **clunky** (but technically correct) way to do this problem is
 
 
@@ -652,7 +652,7 @@ gives the correct values, but hopefully you can see how awkward it
 is (what if we wanted to select countries from a much longer list?).
 
 - The best way to do this problem is `countries %in% seAsia`, which
- is both correct and easy to type (and read).
+  is both correct and easy to type (and read).
 
 :::::::::::::::::::::::::
 
@@ -666,10 +666,10 @@ or undefined data.
 There are a number of special functions you can use to filter out this data:
 
 - `is.na` will return all positions in a vector, matrix, or data.frame
- containing `NA` (or `NaN`)
+  containing `NA` (or `NaN`)
 - likewise, `is.nan`, and `is.infinite` will do the same for `NaN` and `Inf`.
 - `is.finite` will return all positions in a vector, matrix, or data.frame
- that do not contain `NA`, `NaN` or `Inf`.
+  that do not contain `NA`, `NaN` or `Inf`.
 - `na.omit` will filter out all missing values from a vector
 
 ## Factor subsetting
@@ -1177,7 +1177,7 @@ gapminder[gapminder$lifeExp > 80]
 ```
 
 4. Extract the first row, and the fourth and fifth columns
- (`continent` and `lifeExp`).
+  (`continent` and `lifeExp`).
 
 
 ``` r
@@ -1185,7 +1185,7 @@ gapminder[1, 4, 5]
 ```
 
 5. Advanced: extract rows that contain information for the years 2002
- and 2007
+  and 2007
 
 
 ``` r
@@ -1223,7 +1223,7 @@ gapminder[gapminder$lifeExp > 80,]
 ```
 
 4. Extract the first row, and the fourth and fifth columns
- (`continent` and `lifeExp`).
+  (`continent` and `lifeExp`).
 
 
 ``` r
@@ -1232,7 +1232,7 @@ gapminder[1, c(4, 5)]
 ```
 
 5. Advanced: extract rows that contain information for the years 2002
- and 2007
+  and 2007
 
 
 ``` r
@@ -1252,7 +1252,7 @@ gapminder[gapminder$year %in% c(2002, 2007),]
 1. Why does `gapminder[1:20]` return an error? How does it differ from `gapminder[1:20, ]`?
 
 2. Create a new `data.frame` called `gapminder_small` that only contains rows 1 through 9
- and 19 through 23. You can do this in one or two steps.
+  and 19 through 23. You can do this in one or two steps.
 
 :::::::::::::::  solution
 

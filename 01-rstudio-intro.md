@@ -1,5 +1,5 @@
 ---
-title: Introduction to R and RStudio
+title: Вступ до R та RStudio
 teaching: 45
 exercises: 10
 source: Rmd
@@ -7,91 +7,85 @@ source: Rmd
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Describe the purpose and use of each pane in RStudio
-- Locate buttons and options in RStudio
-- Define a variable
-- Assign data to a variable
-- Manage a workspace in an interactive R session
-- Use mathematical and comparison operators
-- Call functions
-- Manage packages
+- Описати призначення та використання кожної панелі в RStudio
+- Вивчити кнопки та налаштування в RStudio
+- Визначити змінну
+- Призначити дані змінній
+- Керувати робочим середовищем під час інтерактивного сеансу R
+- Використовувати математичні оператори та оператори порівняння
+- Викликати функції
+- Користуватися пакетами
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- How to find your way around RStudio?
-- How to interact with R?
-- How to manage your environment?
-- How to install packages?
+- Як орієнтуватися в RStudio?
+- Як взаємодіяти з R?
+- Як налаштувати своє робоче середовище?
+- Як встановлювати пакети?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 
 
-## Before Starting The Workshop
+## Перед початком семінару
 
-Please ensure you have the latest version of R and RStudio installed on your machine. This is important, as some packages used in the workshop may not install correctly (or at all) if R is not up to date.
+Будь ласка, переконайтеся, що на вашому комп'ютері встановлені останні версії R та RStudio. Це важливо, оскільки деякі пакети, що використовуються в цьому семінарі, можуть не встановлюватися правильно (або взагалі не встановлюватися) з застарілими версіями R.
 
-- [Download and install the latest version of R here](https://www.r-project.org/)
-- [Download and install RStudio here](https://www.rstudio.com/products/rstudio/download/#download)
+- [Завантажте та встановіть останню версію R тут](https://www.r-project.org/)
+- [Завантажте та встановіть RStudio тут](https://www.rstudio.com/products/rstudio/download/#download)
 
-## Why use R and R studio?
+## Навіщо використовувати R та Rstudio?
 
-Welcome to the R portion of the Software Carpentry workshop!
+Ласкаво просимо до розділу семінару Software Carpentry, який стосується роботи з R!
 
-Science is a multi-step process: once you've designed an experiment and collected
-data, the real fun begins with analysis! Throughout this lesson, we're going to teach you some of the fundamentals of the R language as well as some best practices for organizing code for scientific projects that will make your life easier.
+Наука - це багатоетапний процес: як тільки ви розробили експеримент і зібрали дані, справжні веселощі починаються з аналізу! Протягом цього уроку ми навчимо вас основам мови R, а також деяким найкращим практикам організації коду для наукових проєктів.
 
-Although we could use a spreadsheet in Microsoft Excel or Google sheets to analyze our data, these tools are limited in their flexibility and accessibility. Critically, they also are difficult to share steps which explore and change the raw data, which is key to ["reproducible" research](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285).
+Хоча для аналізу наших даних ми могли б використовувати електронну таблицю Microsoft Excel або Google sheets, ці інструменти мають обмежену гнучкість та доступність. Критично важливо, що у них також важко поділитися кроками для перевірки та обробки вихідних даних, що є ключовим для ["відтворюваності" досліджень](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285).
 
-Therefore, this lesson will teach you how to begin exploring your data using R and RStudio. The R program is available for Windows, Mac, and Linux operating systems, and is a freely-available where you downloaded it above. To run R, all you need is the R program.
+Тому цей урок навчить вас, як почати працювати зі своїми даними за допомогою R та RStudio. Програма R доступна для операційних систем Windows, Mac та Linux, та є вільнодоступною з вищезазначеного вебсайту. Все що вам потрібно, щоб запустити R - це програма R.
 
-However, to make using R easier, we will use the program RStudio, which we also downloaded above. RStudio is a free, open-source, Integrated Development
-Environment (IDE). It provides a built-in editor, works on all platforms (including
-on servers) and provides many advantages such as integration with version
-control and project management.
+Однак, щоб полегшити використання R, ми будемо використовувати програму RStudio, яку ми також завантажили раніше. RStudio - це безплатне інтегроване середовище розробки (IDE) з відкритим вихідним кодом. RStudio надає вбудований редактор, який працює на всіх платформах (а також
+на віддалених серверах) та має багато переваг, таких як інтеграція з контролем версій
+та управлінням проєктами.
 
-## Overview
+## Загальна інформація
 
-We will begin with raw data, perform exploratory analyses, and learn how to plot results graphically. This example starts with a dataset from [gapminder.org](https://www.gapminder.org) containing population information for many
-countries through time. Can you read the data into R? Can you plot the population for
-Senegal? Can you calculate the average income for countries on the continent of Asia?
-By the end of these lessons you will be able to do things like plot the populations
-for all of these countries in under a minute!
+Ми почнемо з необроблених даних, проведемо дослідницький аналіз та навчимося зображувати результати графічно. Цей приклад починається з набору даних з [gapminder.org](https://www.gapminder.org), що містить інформацію про населення багатьох
+країн протягом часу. Чи можете ви прочитати ці дані в R? Чи можете ви побудувати графік, який зображує чисельність населення в
+Сенегалі? Чи можете ви порахувати середній дохід для країн, розташованих в Азії?
+Наприкінці цих уроків ви зможете зробити такі речі, як зобразити на графіку чисельність населення всіх цих країн, менш ніж за одну хвилину!
 
-**Basic layout**
+**Вигляд вікна RStudio**
 
-When you first open RStudio, you will be greeted by three panels:
+Коли ви вперше відкриєте RStudio, перед вами будуть три панелі:
 
-- The interactive R console/Terminal (entire left)
-- Environment/History/Connections (tabbed in upper right)
-- Files/Plots/Packages/Help/Viewer (tabbed in lower right)
+- Інтерактивна консоль/термінал (вся частина вікна ліворуч)
+- Environment/History/Connections (Середовище/Історія/Під'єднання) (вкладка вгорі праворуч)
+- Files/Plots/Packages/Help/Viewer (Файли/Графіки/Пакети/Довідка/Перегляд) (вкладка внизу праворуч)
 
-![](fig/01-rstudio.png){alt='RStudio layout'}
+![](fig/01-rstudio.png){alt='Вигляд вікна RStudio'}
 
-Once you open files, such as R scripts, an editor panel will also open
-in the top left.
+Після відкриття файлів, таких як скрипти R, у верхньому лівому куті також відкриється панель редактора.
 
-![](fig/01-rstudio-script.png){alt='RStudio layout with .R file open'}
+![](fig/01-rstudio-script.png){alt='Вигляд вікна RStudio з відкритим файлом .R'}
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## R scripts
+## Скрипти R
 
-Any commands that you write in the R console can be saved to a file
-to be re-run again.  Files containing R code to be ran in this way are
-called R scripts.  R scripts have `.R` at the end of their names to
-let you know what they are.
+Будь-які команди, які ви вводите в консолі R, можна зберегти у файл
+для повторного запуску.  Файли, що містять код R, який може бути виконаний таким чином, називаються скриптами R.  Скрипти R мають `.R` в кінці своїх імен, щоб
+повідомити вам про їхнє призначення.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Workflow within RStudio
+## Робочий процес в RStudio
 
-There are two main ways one can work within RStudio:
+Існує два основних способи роботи в RStudio:
 
-1. Test and play within the interactive R console then copy code into
-  a .R file to run later.
+1. Експериментуйте з командами в інтерактивній консолі R, а потім скопіюйте потрібний код у файл .R, щоб запустити його пізніше.
 
 - This works well when doing small tests and initially starting off.
 - It quickly becomes laborious
@@ -642,7 +636,7 @@ function (name, pos = -1L, envir = as.environment(pos), all.names = FALSE,
     }
     else all.names
 }
-<bytecode: 0x5ea7981d6240>
+<bytecode: 0x583a53db3b00>
 <environment: namespace:base>
 ```
 
