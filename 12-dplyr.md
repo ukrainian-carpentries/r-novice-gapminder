@@ -51,7 +51,7 @@ mean(gapminder$gdpPercap[gapminder$continent == "Asia"])
 [1] 7902.15
 ```
 
-But this isn't very *nice* because there is a fair bit of repetition. Repeating
+But this isn't very _nice_ because there is a fair bit of repetition. Repeating
 yourself will cost you time, both now and later, and potentially introduce some
 nasty bugs.
 
